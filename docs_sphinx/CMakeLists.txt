@@ -38,25 +38,25 @@ file(MAKE_DIRECTORY "${_SPHINX_INPUT_TUTORIALS}")
 
 # Main tree: symlink the master file + each main module subtree.
 file(CREATE_LINK
-  "${CMAKE_SOURCE_DIR}/doc/tutorials/tutorials.markdown"
+  "${OpenCV_SOURCE_DIR}/doc/tutorials/tutorials.markdown"
   "${_SPHINX_INPUT_TUTORIALS}/tutorials.markdown"
   SYMBOLIC COPY_ON_ERROR)
 
 file(CREATE_LINK
-  "${CMAKE_SOURCE_DIR}/doc/faq.markdown"
+  "${OpenCV_SOURCE_DIR}/doc/faq.markdown"
   "${_SPHINX_INPUT_ROOT}/faq.markdown"
   SYMBOLIC COPY_ON_ERROR)
 file(CREATE_LINK
-  "${CMAKE_SOURCE_DIR}/modules/core/doc/intro.markdown"
+  "${OpenCV_SOURCE_DIR}/modules/core/doc/intro.markdown"
   "${_SPHINX_INPUT_ROOT}/intro.markdown"
   SYMBOLIC COPY_ON_ERROR)
 file(GLOB _main_tutorial_children
-     RELATIVE "${CMAKE_SOURCE_DIR}/doc/tutorials"
-     "${CMAKE_SOURCE_DIR}/doc/tutorials/*")
+     RELATIVE "${OpenCV_SOURCE_DIR}/doc/tutorials"
+     "${OpenCV_SOURCE_DIR}/doc/tutorials/*")
 foreach(_d ${_main_tutorial_children})
-  if(IS_DIRECTORY "${CMAKE_SOURCE_DIR}/doc/tutorials/${_d}")
+  if(IS_DIRECTORY "${OpenCV_SOURCE_DIR}/doc/tutorials/${_d}")
     file(CREATE_LINK
-      "${CMAKE_SOURCE_DIR}/doc/tutorials/${_d}"
+      "${OpenCV_SOURCE_DIR}/doc/tutorials/${_d}"
       "${_SPHINX_INPUT_TUTORIALS}/${_d}"
       SYMBOLIC COPY_ON_ERROR)
   endif()
@@ -64,9 +64,9 @@ endforeach()
 
 # js_tutorials, py_tutorials, images/ sit directly under opencv/doc/.
 foreach(_root js_tutorials py_tutorials images)
-  if(EXISTS "${CMAKE_SOURCE_DIR}/doc/${_root}")
+  if(EXISTS "${OpenCV_SOURCE_DIR}/doc/${_root}")
     file(CREATE_LINK
-      "${CMAKE_SOURCE_DIR}/doc/${_root}"
+      "${OpenCV_SOURCE_DIR}/doc/${_root}"
       "${_SPHINX_INPUT_ROOT}/${_root}"
       SYMBOLIC COPY_ON_ERROR)
   endif()
@@ -103,7 +103,7 @@ set(_DOXYGEN_XML_DIR "${CMAKE_BINARY_DIR}/doc/doxygen/xml")
 if(NOT DEFINED SPHINX_API_MODULES)
   # Any module whose include tree declares an @defgroup, keyed on dir name; matlab excluded.
   set(SPHINX_API_MODULES "")
-  set(_api_module_roots "${CMAKE_SOURCE_DIR}/modules")
+  set(_api_module_roots "${OpenCV_SOURCE_DIR}/modules")
   if(OPENCV_EXTRA_MODULES_PATH AND EXISTS "${OPENCV_EXTRA_MODULES_PATH}")
     list(APPEND _api_module_roots "${OPENCV_EXTRA_MODULES_PATH}")
   endif()
@@ -128,7 +128,7 @@ if(NOT DEFINED SPHINX_API_MODULES)
 endif()
 set(_doxy_input "")
 foreach(_m ${SPHINX_API_MODULES})
-  foreach(_base "${CMAKE_SOURCE_DIR}/modules" "${OPENCV_EXTRA_MODULES_PATH}")
+  foreach(_base "${OpenCV_SOURCE_DIR}/modules" "${OPENCV_EXTRA_MODULES_PATH}")
     if(EXISTS "${_base}/${_m}/include")
       string(APPEND _doxy_input " ${_base}/${_m}/include")
       break()

@@ -152,8 +152,8 @@ if(DOXYGEN_FOUND)
   set(tutorial_py_path "${CMAKE_CURRENT_SOURCE_DIR}/py_tutorials")
   set(CMAKE_DOXYGEN_TUTORIAL_JS_ROOT "- @ref tutorial_js_root")
   set(tutorial_js_path "${CMAKE_CURRENT_SOURCE_DIR}/js_tutorials")
-  set(example_path "${CMAKE_SOURCE_DIR}/samples")
-  set(apps_path "${CMAKE_SOURCE_DIR}/apps")
+  set(example_path "${OpenCV_SOURCE_DIR}/samples")
+  set(apps_path "${OpenCV_SOURCE_DIR}/apps")
 
   set(doxygen_image_path
       ${CMAKE_CURRENT_SOURCE_DIR}/images
